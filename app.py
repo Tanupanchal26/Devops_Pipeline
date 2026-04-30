@@ -1,11 +1,13 @@
-# app.py
+from flask import Flask
 
-a = 8
-b = 4
+app = Flask(__name__)
 
-def add(x, y):
-    return x + y
+def add(a, b):
+    return a + b
 
-result = add(a, b)
+@app.route("/")
+def home():
+    return f"Result: {add(8,2)}"
 
-print("Result is:", result)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
